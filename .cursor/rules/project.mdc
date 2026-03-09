@@ -1,0 +1,48 @@
+---
+description: Synapse AI landing page — project conventions, architecture, design system reference.
+globs: 
+alwaysApply: true
+---
+
+## Commands
+
+```bash
+npm run dev      # Start dev server at http://localhost:5173
+npm run build    # Production build → dist/
+npm run preview  # Preview production build locally
+```
+
+No linter or test suite is configured.
+
+## Architecture
+
+Single-page marketing site for **Synapse AI**. All sections live in `src/components/`, composed in `src/App.tsx`.
+
+- **Lazy loading:** `Pricing`, `Testimonials`, `FAQ`, and `CTA` are `React.lazy`-loaded with a shared `<Suspense>` fallback. `Navbar`, `Hero`, and `Features` are eagerly imported.
+- **Path alias:** `@` maps to `src/` (configured in `vite.config.ts`).
+- **UI primitives:** `src/components/ui/Button.tsx` is the only shared primitive — a `forwardRef` button with `primary | secondary | ghost` variants and `sm | md | lg` sizes.
+
+## Design System
+
+- **Theme:** Dark, clean, minimal — inspired by Pointer AI template style
+- **Background:** `zinc-950` (#09090b) body, `zinc-900/50` card interiors
+- **Text:** white headings, `zinc-400` body text, `zinc-500` muted text
+- **Borders:** `zinc-800` default, `zinc-700` on hover
+- **Cards:** `bg-zinc-900/50 border border-zinc-800 rounded-2xl`
+- **Primary CTA button:** `bg-white text-zinc-900` (solid white, no gradient)
+- **Secondary button:** `border border-zinc-700 text-zinc-300`
+- **No gradients** — all colors are solid
+- **Font:** Inter (sans), JetBrains Mono (mono) — loaded via CDN in `index.html`
+
+## Sections
+
+| Component | Description |
+|---|---|
+| `Navbar` | Fixed top nav, text logo "Synapse", nav links, "Try for Free" CTA |
+| `Hero` | Headline, description, CTA button, code block preview, trusted-by logos |
+| `Features` | Bento grid (3-col with some items spanning 2 cols) |
+| `Pricing` | 3 plans (Free/Pro/Ultra), annual/monthly toggle |
+| `Testimonials` | 3×2 grid of testimonial cards |
+| `FAQ` | Accordion with ChevronDown icon |
+| `CTA` | Final call-to-action, centered |
+| `Footer` | Logo, link groups, copyright, legal links |
