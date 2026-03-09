@@ -4,6 +4,8 @@ globs:
 alwaysApply: true
 ---
 
+When you add/remove/rename components or change lazy loading in `App.tsx`, run `npm run docs:sync` and update this file and `CLAUDE.md` from `docs/context-generated.md` (see rule `docs-sync.mdc`).
+
 ## Commands
 
 ```bash

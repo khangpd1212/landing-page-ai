@@ -33,7 +33,7 @@ export default function App() {
         </Suspense>
         <Footer />
       </div>
-      {import.meta.env.NODE_ENV === "development" && <Agentation />}
+      {import.meta.env.DEV && <Agentation />}
     </>
   )
 }

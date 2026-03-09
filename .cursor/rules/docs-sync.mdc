@@ -1,0 +1,17 @@
+---
+description: Keep project.mdc and CLAUDE.md in sync when code structure changes.
+globs: src/App.tsx, src/components/**/*.tsx, package.json
+alwaysApply: false
+---
+
+## Docs sync
+
+When you **add, remove, or rename** components in `src/components/`, **change lazy vs eager loading** in `src/App.tsx`, or **add/change npm scripts** in `package.json`:
+
+1. **Run** `npm run docs:sync` to regenerate `docs/context-generated.md` from the current codebase.
+2. **Update** `.cursor/rules/project.mdc` and `CLAUDE.md` so that:
+   - **Commands** match `package.json` scripts (and any doc-specific notes).
+   - **Architecture** — lazy-loaded vs eager component list matches `App.tsx`; Shared UI list matches `src/components/ui/`.
+   - **Sections** table lists all section components (Navbar, Hero, Features, Pricing, Testimonials, FAQ, CTA, Footer) with correct names; copy or adapt descriptions from `docs/context-generated.md` or keep existing descriptions.
+
+Use `docs/context-generated.md` as the single source of truth for *structure* (commands, component names, lazy list); keep design system and narrative content in project.mdc and CLAUDE.md and update them by hand or when design changes.

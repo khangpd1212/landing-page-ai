@@ -7,16 +7,15 @@ const BRANDS = ['Vercel', 'Stripe', 'Linear', 'Notion', 'Figma', 'Supabase']
 export default function Hero() {
   return (
     <>
-      {/* Hero container — rounded box with SVG grid background */}
+      {/* Hero container — rounded box with SVG grid background. No padding on outer so inset-0 background fills entire box. */}
       <AnimatedSection
         trigger="load"
         animation="scale-in"
         delay={100}
-        className="flex flex-col items-center text-center relative mx-auto rounded-2xl overflow-hidden isolate my-4 sm:my-6 px-4 pt-12 sm:pt-16 md:pt-[120px] lg:pt-[160px] pb-12 sm:pb-16 md:pb-[120px] lg:pb-[160px]
-          w-[calc(100%-2rem)] sm:w-[calc(100%-3rem)] md:px-0 max-w-[1220px]"
+        className="flex flex-col items-center text-center relative mx-auto rounded-2xl overflow-hidden isolate my-4 sm:my-6 w-[calc(100%-2rem)] sm:w-[calc(100%-3rem)] max-w-[1220px]"
         style={{ transitionDuration: '1s' }}
       >
-        {/* SVG Background — clip to prevent glow paths from overflowing */}
+        {/* SVG Background — fills full hero area (no padding on parent) */}
         <div className="absolute inset-0 z-0 overflow-hidden rounded-2xl">
           <svg
             width="100%"
@@ -150,6 +149,8 @@ export default function Hero() {
           </svg>
         </div>
 
+        {/* Inner wrapper: padding so content is inset; background already covers full hero */}
+        <div className="relative z-10 flex flex-col items-center w-full px-4 pt-12 sm:pt-16 md:pt-[120px] lg:pt-[160px] pb-12 sm:pb-16 md:pb-[120px] lg:pb-[160px] md:px-0">
         {/* Hero content */}
         <AnimatedSection
           trigger="load"
@@ -171,6 +172,7 @@ export default function Hero() {
             Signup for free
           </Button>
         </AnimatedSection>
+        </div>
       </AnimatedSection>
 
       {/* Social proof */}
