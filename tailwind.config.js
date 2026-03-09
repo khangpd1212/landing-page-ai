@@ -3,6 +3,17 @@ export default {
   content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
   theme: {
     extend: {
+      fontSize: {
+        'fluid-xs': 'var(--text-xs)',
+        'fluid-sm': 'var(--text-sm)',
+        'fluid-base': 'var(--text-base)',
+        'fluid-lg': 'var(--text-lg)',
+        'fluid-xl': 'var(--text-xl)',
+        'fluid-2xl': 'var(--text-2xl)',
+        'fluid-3xl': 'var(--text-3xl)',
+        'fluid-4xl': 'var(--text-4xl)',
+        'fluid-5xl': 'var(--text-5xl)',
+      },
       colors: {
         surface: '#0f1211',
         teal: {

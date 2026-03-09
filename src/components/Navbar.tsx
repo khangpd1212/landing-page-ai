@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { AnimatedSection } from './ui/AnimatedSection'
+import { Button } from './ui/Button'
 
 const NAV_LINKS = [
   { label: 'Features', href: '#features' },
@@ -30,12 +31,9 @@ export default function Navbar() {
         </div>
 
         <div className="hidden md:block">
-          <a
-            href="#"
-            className="bg-[#e7eceb] text-[#141a18] px-6 py-2.5 rounded-full font-medium text-sm shadow-sm hover:bg-[#d0d8d5] transition-colors inline-flex items-center min-h-[44px]"
-          >
+          <Button href="/" variant="primary" size="md" className="shadow-sm">
             Try for Free
-          </a>
+          </Button>
         </div>
 
         <button
@@ -64,12 +62,9 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
-          <a
-            href="#"
-            className="mt-3 bg-[#e7eceb] text-[#141a18] px-6 py-3 rounded-full font-medium text-sm text-center min-h-[48px] flex items-center justify-center"
-          >
+          <Button href="/" variant="primary" size="lg" className="mt-3 w-full justify-center">
             Try for Free
-          </a>
+          </Button>
         </div>
       </div>
     </AnimatedSection>

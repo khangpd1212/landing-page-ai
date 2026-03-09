@@ -1,5 +1,6 @@
 import { Twitter, Github, Linkedin } from 'lucide-react'
 import { AnimatedSection } from './ui/AnimatedSection'
+import { SectionWrapper } from './ui/SectionWrapper'
 
 const LINKS: Record<string, string[]> = {
   Product: ['Features', 'Pricing', 'Integrations', 'Real-time Inference', 'Multi-Agent'],
@@ -9,7 +10,8 @@ const LINKS: Record<string, string[]> = {
 
 export default function Footer() {
   return (
-    <AnimatedSection animation="fade-up" className="w-full max-w-[1320px] mx-auto px-4 sm:px-5 flex flex-col items-center sm:items-center md:flex-row md:items-start md:justify-between gap-8 md:gap-0 py-8 sm:py-10 md:py-[70px]">
+    <SectionWrapper className="mt-0">
+      <AnimatedSection animation="fade-up" className="flex flex-col items-center sm:items-center md:flex-row md:items-start md:justify-between gap-8 md:gap-0 py-8 sm:py-10 md:py-[70px]">
       {/* Left: logo, tagline, socials */}
       <div className="flex flex-col items-center sm:items-center md:items-start gap-6 sm:gap-8 p-2 sm:p-4 md:p-8 text-center md:text-left">
         <span className="text-[#e7eceb] text-lg sm:text-xl font-semibold">Synapse</span>
@@ -17,13 +19,13 @@ export default function Footer() {
           Intelligence that scales with you
         </p>
         <div className="flex items-center gap-1">
-          <a href="#" aria-label="Twitter" className="w-10 h-10 flex items-center justify-center text-[#e7eceb]/40 hover:text-[#e7eceb] transition-colors rounded-lg hover:bg-white/5">
+          <a href="/" aria-label="Twitter" className="w-10 h-10 flex items-center justify-center text-[#e7eceb]/40 hover:text-[#e7eceb] transition-colors rounded-lg hover:bg-white/5">
             <Twitter className="w-4 h-4" />
           </a>
-          <a href="#" aria-label="GitHub" className="w-10 h-10 flex items-center justify-center text-[#e7eceb]/40 hover:text-[#e7eceb] transition-colors rounded-lg hover:bg-white/5">
+          <a href="/" aria-label="GitHub" className="w-10 h-10 flex items-center justify-center text-[#e7eceb]/40 hover:text-[#e7eceb] transition-colors rounded-lg hover:bg-white/5">
             <Github className="w-4 h-4" />
           </a>
-          <a href="#" aria-label="LinkedIn" className="w-10 h-10 flex items-center justify-center text-[#e7eceb]/40 hover:text-[#e7eceb] transition-colors rounded-lg hover:bg-white/5">
+          <a href="/" aria-label="LinkedIn" className="w-10 h-10 flex items-center justify-center text-[#e7eceb]/40 hover:text-[#e7eceb] transition-colors rounded-lg hover:bg-white/5">
             <Linkedin className="w-4 h-4" />
           </a>
         </div>
@@ -38,7 +40,7 @@ export default function Footer() {
               {items.map((item) => (
                 <li key={item}>
                   <a
-                    href="#"
+                    href="/"
                     className="text-[#e7eceb] text-sm font-normal leading-5 hover:underline py-1.5 min-h-[36px] inline-flex items-center"
                   >
                     {item}
@@ -49,6 +51,7 @@ export default function Footer() {
           </div>
         ))}
       </div>
-    </AnimatedSection>
+      </AnimatedSection>
+    </SectionWrapper>
   )
 }

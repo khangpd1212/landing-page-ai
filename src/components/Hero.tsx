@@ -1,5 +1,6 @@
 import React from 'react'
 import { AnimatedSection } from './ui/AnimatedSection'
+import { Button } from './ui/Button'
 
 const BRANDS = ['Vercel', 'Stripe', 'Linear', 'Notion', 'Figma', 'Supabase']
 
@@ -48,7 +49,7 @@ export default function Hero() {
               <g mask="url(#hero_mask)">
                 {/* Dashed grid */}
                 {[...Array(35)].map((_, i) => (
-                  <React.Fragment key={i}>
+                  <React.Fragment key={`grid-col-${i}`}>
                     {[9, 45, 81, 117, 153, 189, 225, 261, 297, 333, 369, 405, 441, 477, 513, 549, 585, 621, 657, 693, 729, 765].map((y) => (
                       <rect
                         key={y}
@@ -154,24 +155,21 @@ export default function Hero() {
           trigger="load"
           animation="fade-up"
           delay={300}
-          className="relative z-10 space-y-3 sm:space-y-4 md:space-y-5 lg:space-y-6 mb-6 max-w-[calc(100%-1rem)] sm:max-w-sm md:max-w-[500px] lg:max-w-[588px] mt-12 sm:mt-16 md:mt-[120px] lg:mt-[160px] px-2 sm:px-4"
+          className="relative z-10 space-y-3 sm:space-y-4 md:space-y-5 lg:space-y-6 mb-6 max-w-[calc(100%-1rem)] sm:max-w-sm md:max-w-[500px] lg:max-w-[650px] mt-12 sm:mt-16 md:mt-[120px] lg:mt-[160px] px-2 sm:px-4"
         >
-          <h1 className="text-[#e7eceb] font-semibold leading-tight" style={{ fontSize: 'clamp(1.75rem, 1.25rem + 2.5vw, 3.75rem)' }}>
+          <h1 className="text-[#e7eceb] font-semibold leading-tight text-fluid-5xl">
             Unleash the Power of AI Agents
           </h1>
-          <p className="text-[#e7eceb]/70 font-medium leading-relaxed max-w-lg mx-auto" style={{ fontSize: 'clamp(0.875rem, 0.8rem + 0.375vw, 1.125rem)' }}>
+          <p className="text-[#e7eceb]/70 font-medium leading-relaxed max-w-lg mx-auto text-fluid-base">
             Deploy production-ready AI workflows in minutes. Automate analysis,
             generate insights, and connect any data source.
           </p>
         </AnimatedSection>
 
         <AnimatedSection trigger="load" animation="fade-up" delay={500} className="relative z-10">
-          <a
-            href="#"
-            className="bg-[#e7eceb] text-[#141a18] px-6 sm:px-8 py-3 rounded-full font-medium text-sm sm:text-base shadow-lg ring-1 ring-white/10 hover:bg-[#d0d8d5] transition-colors min-h-[48px] inline-flex items-center"
-          >
+          <Button href="/" variant="primary" size="lg" className="shadow-lg ring-1 ring-white/10">
             Signup for free
-          </a>
+          </Button>
         </AnimatedSection>
       </AnimatedSection>
 

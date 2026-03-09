@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { AnimatedSection } from './ui/AnimatedSection'
+import { SectionWrapper } from './ui/SectionWrapper'
+import { SectionHeader } from './ui/SectionHeader'
+import { TealGlow } from './ui/TealGlow'
 
 interface FAQEntry {
   q: string
@@ -43,6 +46,8 @@ interface FAQItemProps {
 function FAQItem({ faq, open, onToggle }: FAQItemProps) {
   return (
     <div
+      role="button"
+      tabIndex={0}
       className="w-full overflow-hidden rounded-[10px] cursor-pointer transition-all duration-300"
       style={{
         background: 'rgba(231, 236, 235, 0.06)',
@@ -51,6 +56,7 @@ function FAQItem({ faq, open, onToggle }: FAQItemProps) {
         outlineOffset: '-1px',
       }}
       onClick={onToggle}
+      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onToggle()}
     >
       <div className="w-full px-4 sm:px-5 py-4 pr-3 sm:pr-4 flex justify-between items-center gap-3 sm:gap-5 text-left min-h-[52px]">
         <span className="flex-1 text-[#e7eceb] text-sm sm:text-base font-medium leading-6">{faq.q}</span>
@@ -85,31 +91,22 @@ export default function FAQ() {
   }
 
   return (
-    <section id="faq" className="w-full px-4 sm:px-5 max-w-[1320px] mx-auto mt-6 sm:mt-8 md:mt-16 relative z-10 overflow-hidden">
-      {/* Teal glow — hidden on small screens for perf */}
-      <div
-        className="absolute hidden sm:block w-[300px] h-[500px] top-[150px] left-1/2 pointer-events-none -z-10"
-        style={{
-          background: 'rgba(120,252,214,0.07)',
-          filter: 'blur(100px)',
-          transform: 'translateX(-50%) rotate(-33.39deg)',
-        }}
-      />
+    <SectionWrapper id="faq" className="relative z-10 overflow-hidden">
+      <TealGlow top="150px" height="h-[500px]" opacity={0.07} />
 
-      <AnimatedSection className="py-6 sm:py-8 md:py-14 flex flex-col items-center gap-3 sm:gap-4 text-center">
-        <h2 className="w-full max-w-[435px] text-[#e7eceb] font-semibold leading-tight" style={{ fontSize: 'clamp(1.75rem, 1.25rem + 2.5vw, 2.5rem)' }}>
-          Frequently Asked Questions
-        </h2>
-        <p className="text-[#e7eceb]/60 text-sm font-medium max-w-md px-2">
-          Everything you need to know about Synapse and how it can transform your development workflow
-        </p>
-      </AnimatedSection>
+      <SectionHeader
+        title="Frequently Asked Questions"
+        description="Everything you need to know about Synapse and how it can transform your development workflow"
+        titleMaxWidth="435px"
+        descriptionMaxWidth="448px"
+        size="sm"
+      />
 
       <AnimatedSection animation="fade-up" className="stagger-children w-full max-w-[600px] mx-auto flex flex-col gap-3 sm:gap-4 pb-8 sm:pb-10 md:pb-14">
         {FAQS.map((faq, i) => (
           <FAQItem key={faq.q} faq={faq} open={openItems.has(i)} onToggle={() => toggle(i)} />
         ))}
       </AnimatedSection>
-    </section>
+    </SectionWrapper>
   )
 }

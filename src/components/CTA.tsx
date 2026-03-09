@@ -1,4 +1,5 @@
 import { AnimatedSection } from './ui/AnimatedSection'
+import { Button } from './ui/Button'
 
 export default function CTA() {
   return (
@@ -68,20 +69,17 @@ export default function CTA() {
 
       <AnimatedSection animation="scale-in" className="relative z-10 flex flex-col items-center gap-6 sm:gap-9 max-w-4xl w-full mx-auto text-center">
         <div className="flex flex-col items-center gap-3 sm:gap-4">
-          <h2 className="text-[#e7eceb] font-semibold leading-tight max-w-[700px] text-center" style={{ fontSize: 'clamp(2rem, 1.25rem + 3.75vw, 4.25rem)' }}>
+          <h2 className="text-[#e7eceb] font-semibold leading-tight max-w-[700px] text-center text-fluid-5xl">
             Coding made effortless
           </h2>
-          <p className="text-[#e7eceb]/60 font-medium max-w-xl leading-relaxed px-2" style={{ fontSize: 'clamp(0.8125rem, 0.75rem + 0.31vw, 1rem)' }}>
+          <p className="text-[#e7eceb]/60 font-medium max-w-xl leading-relaxed px-2 text-fluid-base">
             Hear how developers ship products faster, collaborate seamlessly, and build
             with confidence using Synapse&apos;s powerful AI tools.
           </p>
         </div>
-        <a
-          href="#"
-          className="px-6 sm:px-8 py-3 bg-[#e7eceb] text-[#141a18] text-sm sm:text-base font-medium rounded-full shadow-[0_0_0_4px_rgba(255,255,255,0.10)] hover:bg-[#d0d8d5] transition-all duration-200 min-h-[48px] inline-flex items-center"
-        >
+        <Button href="/" variant="primary" size="lg" className="shadow-[0_0_0_4px_rgba(255,255,255,0.10)]">
           Signup for free
-        </a>
+        </Button>
       </AnimatedSection>
     </section>
   )

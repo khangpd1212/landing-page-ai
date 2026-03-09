@@ -1,43 +1,60 @@
-import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react'
+import type { ButtonHTMLAttributes, AnchorHTMLAttributes, ReactNode } from 'react'
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'teal'
-type ButtonSize = 'sm' | 'md' | 'lg'
+type ButtonVariant = 'primary' | 'dark' | 'ghost'
+type ButtonSize = 'md' | 'lg'
 
-interface ButtonProps extends ComponentPropsWithoutRef<'button'> {
+const VARIANT_CLASS: Record<ButtonVariant, string> = {
+  primary:
+    'bg-[#e7eceb] text-[#141a18] hover:bg-[#d0d8d5] transition-colors',
+  dark: 'bg-[#0d0f0e] text-[#78fcd6] hover:bg-[#1a2620] transition-colors',
+  ghost: 'bg-[#e7eceb]/20 text-[#e7eceb] hover:bg-[#e7eceb]/30 transition-colors',
+}
+
+const SIZE_CLASS: Record<ButtonSize, string> = {
+  md: 'px-6 py-2.5 text-sm min-h-[44px]',
+  lg: 'px-6 sm:px-8 py-3 text-sm sm:text-base font-medium min-h-[48px]',
+}
+
+const BASE_CLASS = 'rounded-full inline-flex items-center justify-center font-medium'
+
+interface ButtonBaseProps {
   variant?: ButtonVariant
   size?: ButtonSize
   children: ReactNode
+  className?: string
 }
 
-const variantStyles: Record<ButtonVariant, string> = {
-  primary:
-    'bg-[#e7eceb] text-[#141a18] hover:bg-[#d0d8d5] shadow-[0px_1px_1px_-0.5px_rgba(16,24,40,0.20)]',
-  teal:
-    'bg-[#78fcd6] text-[#0d0f0e] hover:bg-[#5ef5c8]',
-  secondary:
-    'border border-white/20 text-[#e7eceb] hover:border-white/40 bg-transparent backdrop-blur-sm',
-  ghost: 'text-[#e7eceb]/60 hover:text-[#e7eceb]',
+interface ButtonAsButton extends ButtonBaseProps, Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className' | 'children'> {
+  href?: never
 }
 
-const sizeStyles: Record<ButtonSize, string> = {
-  sm: 'text-sm font-medium px-4 py-2 rounded-full',
-  md: 'text-sm font-medium px-6 py-2 rounded-full',
-  lg: 'px-8 py-3 rounded-full font-medium text-base',
+interface ButtonAsLink extends ButtonBaseProps, Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'className' | 'children'> {
+  href: string
 }
 
-const BASE =
-  'inline-flex items-center justify-center gap-2 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78fcd6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f1211] disabled:opacity-50 disabled:pointer-events-none cursor-pointer'
+export type ButtonProps = ButtonAsButton | ButtonAsLink
 
-export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ variant = 'primary', size = 'md', className = '', children, ...props }, ref) => {
-    const classes = `${BASE} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`.trim()
+export function Button({
+  variant = 'primary',
+  size = 'lg',
+  children,
+  className = '',
+  href,
+  ...rest
+}: ButtonProps) {
+  const classes = `${BASE_CLASS} ${VARIANT_CLASS[variant]} ${SIZE_CLASS[size]} ${className}`.trim()
 
+  if (href != null) {
     return (
-      <button ref={ref} className={classes} {...props}>
+      <a href={href} className={classes} {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}>
         {children}
-      </button>
+      </a>
     )
-  },
-)
+  }
 
-Button.displayName = 'Button'
+  return (
+    <button type="button" className={classes} {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}>
+      {children}
+    </button>
+  )
+}

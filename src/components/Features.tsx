@@ -1,6 +1,10 @@
 import type { LucideIcon } from 'lucide-react'
 import { Cpu, Zap, Shield, BarChart3, Network, Waves } from 'lucide-react'
 import { AnimatedSection } from './ui/AnimatedSection'
+import { SectionWrapper } from './ui/SectionWrapper'
+import { SectionHeader } from './ui/SectionHeader'
+import { GlassCard } from './ui/GlassCard'
+import { TealGlow } from './ui/TealGlow'
 
 interface Feature {
   Icon: LucideIcon
@@ -49,18 +53,9 @@ const FEATURES: Feature[] = [
 
 function FeatureCard({ Icon, title, description }: Feature) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/20 flex flex-col relative h-full">
-      <div
-        className="absolute inset-0 rounded-2xl"
-        style={{
-          background: 'rgba(231, 236, 235, 0.05)',
-          backdropFilter: 'blur(4px)',
-          WebkitBackdropFilter: 'blur(4px)',
-        }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent rounded-2xl" />
-
-      <div className="p-4 sm:p-6 flex flex-col gap-2 relative z-10 flex-1">
+    <GlassCard className="h-full">
+      <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent rounded-2xl z-0" aria-hidden />
+      <div className="p-4 sm:p-6 flex flex-col gap-2 flex-1 relative z-10">
         <div className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white/10 mb-2">
           <Icon className="w-4 h-4 text-[#78fcd6]" />
         </div>
@@ -71,41 +66,35 @@ function FeatureCard({ Icon, title, description }: Feature) {
         </p>
       </div>
 
-      <div className="h-32 sm:h-40 relative z-10 flex items-end justify-center overflow-hidden px-4 sm:px-6 pb-4 sm:pb-6">
+      <div className="h-32 sm:h-40 flex items-end justify-center overflow-hidden px-4 sm:px-6 pb-4 sm:pb-6">
         <div className="w-full h-16 rounded-xl bg-white/[0.04] border border-white/10 flex items-center px-4 gap-3">
           <div className="w-2 h-2 rounded-full bg-[#78fcd6] opacity-70" />
           <div className="flex-1 h-1.5 rounded-full bg-white/10" />
           <div className="w-8 h-1.5 rounded-full bg-[#78fcd6]/40" />
         </div>
       </div>
-    </div>
+    </GlassCard>
   )
 }
 
 export default function Features() {
   return (
-    <section id="features" className="relative overflow-hidden px-4 sm:px-5 max-w-[1320px] mx-auto mt-6 sm:mt-8 md:mt-16">
-      {/* Teal glow blur behind section — hidden on small screens for perf */}
-      <div
-        className="absolute hidden sm:block w-[300px] sm:w-[400px] lg:w-[547px] h-[600px] lg:h-[938px] top-[400px] left-1/2 lg:left-[80px] pointer-events-none -z-10"
-        style={{
-          background: 'rgba(120,252,214,0.06)',
-          filter: 'blur(130px)',
-          transform: 'translateX(-50%) rotate(-33.39deg)',
-          transformOrigin: 'top left',
-        }}
+    <SectionWrapper id="features" className="relative overflow-hidden">
+      <TealGlow
+        top="400px"
+        width="w-[300px] sm:w-[400px] lg:w-[547px]"
+        height="h-[600px] lg:h-[938px]"
+        opacity={0.06}
+        className="lg:left-[80px]"
       />
 
       <div className="py-6 sm:py-8 md:py-16 flex flex-col gap-4 sm:gap-6">
-        <AnimatedSection className="py-6 sm:py-8 md:py-14 flex flex-col items-center gap-3 sm:gap-4 text-center">
-          <h2 className="w-full max-w-[655px] text-[#e7eceb] font-semibold leading-tight" style={{ fontSize: 'clamp(1.75rem, 1.25rem + 2.5vw, 3rem)' }}>
-            Empower Your Workflow with AI
-          </h2>
-          <p className="w-full max-w-[600px] text-[#e7eceb]/60 font-medium leading-relaxed" style={{ fontSize: 'clamp(0.875rem, 0.8rem + 0.375vw, 1.125rem)' }}>
-            Ask your AI Agent for real-time collaboration, seamless integrations,
-            and actionable insights to streamline your operations.
-          </p>
-        </AnimatedSection>
+        <SectionHeader
+          title="Empower Your Workflow with AI"
+          description="Ask your AI Agent for real-time collaboration, seamless integrations, and actionable insights to streamline your operations."
+          titleMaxWidth="655px"
+          descriptionMaxWidth="600px"
+        />
 
         <AnimatedSection animation="fade-up" className="stagger-children grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 max-w-[480px] sm:max-w-none mx-auto">
           {FEATURES.map((f) => (
@@ -113,6 +102,6 @@ export default function Features() {
           ))}
         </AnimatedSection>
       </div>
-    </section>
+    </SectionWrapper>
   )
 }

@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { Check } from 'lucide-react'
 import { AnimatedSection } from './ui/AnimatedSection'
+import { SectionWrapper } from './ui/SectionWrapper'
+import { SectionHeader } from './ui/SectionHeader'
+import { Button } from './ui/Button'
 
 interface Plan {
   name: string
@@ -68,17 +71,16 @@ export default function Pricing() {
   const [yearly, setYearly] = useState(true)
 
   return (
-    <section id="pricing" className="w-full px-4 sm:px-5 max-w-[1320px] mx-auto mt-6 sm:mt-8 md:mt-16">
-      <AnimatedSection className="flex flex-col items-center gap-2 py-6 sm:py-8 md:py-14">
-        <h2 className="text-center text-[#e7eceb] font-semibold leading-tight" style={{ fontSize: 'clamp(1.75rem, 1.25rem + 2.5vw, 3rem)' }}>
-          Pricing built for every developer
-        </h2>
-        <p className="text-center text-[#e7eceb]/50 text-sm font-medium mt-2 max-w-lg px-2">
-          Choose a plan that fits your coding workflow, from individuals starting out to
-          growing professionals and large organizations.
-        </p>
+    <SectionWrapper id="pricing">
+      <SectionHeader
+        title="Pricing built for every developer"
+        description="Choose a plan that fits your coding workflow, from individuals starting out to growing professionals and large organizations."
+        descriptionMaxWidth="512px"
+        className="[&_p]:text-[#e7eceb]/50 [&_p]:text-sm [&_p]:mt-2"
+      />
 
-        <div className="mt-4 p-0.5 bg-white/10 rounded-lg flex items-center gap-1">
+      <div className="mb-4 flex justify-center">
+        <div className="p-0.5 bg-white/10 rounded-lg flex items-center gap-1">
           <button
             onClick={() => setYearly(true)}
             className={`pl-3 pr-2 py-2 flex items-center gap-2 rounded-md text-sm font-medium transition-all min-h-[44px] ${
@@ -96,7 +98,7 @@ export default function Pricing() {
             Monthly
           </button>
         </div>
-      </AnimatedSection>
+      </div>
 
       <AnimatedSection animation="fade-up" className="stagger-children flex flex-col md:flex-row gap-4 sm:gap-5 md:gap-6 max-w-[420px] sm:max-w-[480px] md:max-w-[1100px] mx-auto pb-6 sm:pb-8 md:pb-14">
         {PLANS.map((plan) => (
@@ -158,17 +160,13 @@ export default function Pricing() {
                 </div>
               </div>
 
-              <button
-                className={`w-full px-5 py-3 rounded-full text-sm font-medium transition-all min-h-[48px] ${
-                  plan.highlighted
-                    ? 'bg-[#0d0f0e] text-[#78fcd6] hover:bg-[#1a2620]'
-                    : plan.name === 'Free'
-                    ? 'bg-[#e7eceb]/20 text-[#e7eceb] hover:bg-[#e7eceb]/30'
-                    : 'bg-[#e7eceb] text-[#0d0f0e] hover:bg-[#d0d8d5]'
-                }`}
+              <Button
+                variant={plan.highlighted ? 'dark' : plan.name === 'Free' ? 'ghost' : 'primary'}
+                size="lg"
+                className="w-full"
               >
                 {plan.cta}
-              </button>
+              </Button>
             </div>
 
             {/* Features list */}
@@ -193,6 +191,6 @@ export default function Pricing() {
           </div>
         ))}
       </AnimatedSection>
-    </section>
+    </SectionWrapper>
   )
 }

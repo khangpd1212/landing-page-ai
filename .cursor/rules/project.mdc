@@ -20,29 +20,25 @@ Single-page marketing site for **Synapse AI**. All sections live in `src/compone
 
 - **Lazy loading:** `Pricing`, `Testimonials`, `FAQ`, and `CTA` are `React.lazy`-loaded with a shared `<Suspense>` fallback. `Navbar`, `Hero`, and `Features` are eagerly imported.
 - **Path alias:** `@` maps to `src/` (configured in `vite.config.ts`).
-- **UI primitives:** `src/components/ui/Button.tsx` is the only shared primitive — a `forwardRef` button with `primary | secondary | ghost` variants and `sm | md | lg` sizes.
+- **Shared UI** (`src/components/ui/`): `AnimatedSection`, `Button`, `GlassCard`, `SectionHeader`, `SectionWrapper`, `TealGlow`. `Button`: variants `primary` | `dark` | `ghost`, sizes `md` | `lg`; supports `href` for link rendering.
 
 ## Design System
 
-- **Theme:** Dark, clean, minimal — inspired by Pointer AI template style
-- **Background:** `zinc-950` (#09090b) body, `zinc-900/50` card interiors
-- **Text:** white headings, `zinc-400` body text, `zinc-500` muted text
-- **Borders:** `zinc-800` default, `zinc-700` on hover
-- **Cards:** `bg-zinc-900/50 border border-zinc-800 rounded-2xl`
-- **Primary CTA button:** `bg-white text-zinc-900` (solid white, no gradient)
-- **Secondary button:** `border border-zinc-700 text-zinc-300`
-- **No gradients** — all colors are solid
-- **Font:** Inter (sans), JetBrains Mono (mono) — loaded via CDN in `index.html`
+- **Theme:** Dark, clean, minimal (Pointer AI–inspired). No gradients.
+- **Background:** `#0f1211` (body), glass `rgba(231,236,235,0.05)` + blur for cards.
+- **Text:** `#e7eceb` primary, `#e7eceb`/60 or /50 muted.
+- **Accent:** Teal `#78fcd6`. **Cards:** `GlassCard` or `rounded-2xl border border-white/20`.
+- **Primary CTA:** `bg-[#e7eceb] text-[#141a18]`. **Font:** Inter, JetBrains Mono. Fluid typography: `text-fluid-*` (Tailwind) from `--text-*` (index.css).
 
 ## Sections
 
 | Component | Description |
 |---|---|
-| `Navbar` | Fixed top nav, text logo "Synapse", nav links, "Try for Free" CTA |
-| `Hero` | Headline, description, CTA button, code block preview, trusted-by logos |
-| `Features` | Bento grid (3-col with some items spanning 2 cols) |
-| `Pricing` | 3 plans (Free/Pro/Ultra), annual/monthly toggle |
-| `Testimonials` | 3×2 grid of testimonial cards |
-| `FAQ` | Accordion with ChevronDown icon |
-| `CTA` | Final call-to-action, centered |
-| `Footer` | Logo, link groups, copyright, legal links |
+| `Navbar` | Top nav, logo "Synapse", links (Features, Pricing, Testimonials), "Try for Free" CTA |
+| `Hero` | Headline (2-line), description, CTA, SVG grid background, trusted-by logos |
+| `Features` | SectionHeader + 3-col grid of GlassCard feature cards |
+| `Pricing` | SectionHeader, annual/monthly toggle, 3 plans (Free/Pro/Ultra) with Button CTAs |
+| `Testimonials` | SectionHeader + 3×2 grid of GlassCard testimonial cards |
+| `FAQ` | SectionHeader + accordion (ChevronDown), TealGlow |
+| `CTA` | Teal glow SVG, heading, description, "Signup for free" Button |
+| `Footer` | SectionWrapper, logo, tagline, social links, link columns (Product, Company, Resources) |
