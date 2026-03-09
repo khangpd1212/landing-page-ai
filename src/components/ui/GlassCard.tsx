@@ -5,7 +5,7 @@ interface GlassCardProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const glassStyle = {
-  background: 'rgba(231, 236, 235, 0.05)',
+  background: 'rgb(var(--color-fg) / 0.05)',
   backdropFilter: 'blur(4px)',
   WebkitBackdropFilter: 'blur(4px)',
 } as const

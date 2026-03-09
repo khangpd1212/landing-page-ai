@@ -4,6 +4,32 @@
 
 /* ─── Fluid Design Tokens ──────────────────────────────── */
 :root {
+  /* ─── Theme Colors (space-separated RGB for Tailwind alpha) ─── */
+  --color-bg: 15 18 17; /* #0f1211 */
+  --color-fg: 231 236 235; /* #e7eceb */
+  --color-accent: 120 252 214; /* #78fcd6 */
+  --color-accent-strong: 0 255 182; /* #00ffb6 */
+  --color-accent-light: 179 253 232; /* #b3fde8 */
+  --color-bg-invert: 20 26 24; /* #141a18 */
+  --color-bg-invert-alt: 13 15 14; /* #0d0f0e */
+  --color-muted: 136 136 136; /* #888888 */
+  --color-btn-primary-hover: 208 216 213; /* #d0d8d5 */
+  --color-btn-dark-hover: 26 38 32; /* #1a2620 */
+  --color-scrollbar: 42 58 50; /* #2a3a32 */
+
+  /* ─── Pricing card (highlighted / “Pro” style) ─── */
+  --color-pricing-card-highlight-bg: 120 252 214; /* teal #78fcd6 */
+  --color-pricing-card-highlight-fg: 20 26 24; /* dark #141a18 */
+  --color-pricing-badge-bg: 0 0 0; /* dark overlay — used at low opacity */
+  --color-pricing-badge-fg: 20 26 24; /* dark #141a18 */
+  --color-pricing-cta-bg: 20 26 24; /* dark button on highlighted card #141a18 */
+  --color-pricing-cta-fg: 255 255 255; /* white */
+  --color-pricing-cta-hover: 26 38 32; /* slightly lighter on hover */
+
+  /* ─── Fonts ─── */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
   --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
   --text-sm: clamp(0.8125rem, 0.775rem + 0.19vw, 0.9375rem);
   --text-base: clamp(0.9375rem, 0.875rem + 0.31vw, 1.125rem);
@@ -28,16 +54,24 @@ html {
 }
 
 body {
-  background-color: #0f1211;
-  color: #e7eceb;
+  background-color: rgb(var(--color-bg));
+  color: rgb(var(--color-fg));
   overflow-x: hidden;
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: var(--text-base);
   min-height: 100dvh;
 }
 
+/* Button text on light/dark backgrounds (theme variables; avoids Tailwind color resolution issues) */
+.text-on-fg {
+  color: rgb(var(--color-bg-invert));
+}
+.text-on-dark {
+  color: rgb(var(--color-accent));
+}
+
 *:focus-visible {
-  outline: 2px solid #78fcd6;
+  outline: 2px solid rgb(var(--color-accent));
   outline-offset: 2px;
 }
 
@@ -45,10 +79,10 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0f1211;
+  background: rgb(var(--color-bg));
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a3a32;
+  background: rgb(var(--color-scrollbar));
   border-radius: 3px;
 }
 

@@ -1,76 +1,50 @@
 import type { LucideIcon } from 'lucide-react'
 import { Cpu, Zap, Shield, BarChart3, Network, Waves } from 'lucide-react'
+import { siteConfig } from '@/config/site'
 import { AnimatedSection } from './ui/AnimatedSection'
 import { SectionWrapper } from './ui/SectionWrapper'
 import { SectionHeader } from './ui/SectionHeader'
 import { GlassCard } from './ui/GlassCard'
 import { TealGlow } from './ui/TealGlow'
 
-interface Feature {
-  Icon: LucideIcon
-  title: string
-  description: string
+const ICON_MAP: Record<string, LucideIcon> = {
+  Network,
+  Zap,
+  Cpu,
+  BarChart3,
+  Shield,
+  Waves,
 }
 
-const FEATURES: Feature[] = [
-  {
-    Icon: Network,
-    title: 'Neural Pipeline Builder',
-    description:
-      'Compose AI workflows with drag-and-drop precision. Chain models, transformations, and data sources into production-grade pipelines.',
-  },
-  {
-    Icon: Zap,
-    title: 'Real-Time Inference',
-    description:
-      'Sub-100ms latency on every prediction. Intelligent load balancing and auto-scaling infrastructure.',
-  },
-  {
-    Icon: Cpu,
-    title: 'Multi-Model Orchestration',
-    description:
-      'Route requests across GPT-4o, Claude 3.5, Gemini Pro. Optimize for cost, speed, or accuracy.',
-  },
-  {
-    Icon: BarChart3,
-    title: 'Automated Analytics',
-    description:
-      'Turn raw data into executive-ready reports in seconds. Natural language queries, anomaly detection, and trend forecasting.',
-  },
-  {
-    Icon: Shield,
-    title: 'Enterprise Security',
-    description:
-      'SOC 2 Type II certified with end-to-end encryption. Role-based access, audit logs, and HIPAA/GDPR compliance built in.',
-  },
-  {
-    Icon: Waves,
-    title: 'Semantic Memory',
-    description:
-      'Context-aware AI that remembers. Vector storage, knowledge graphs, and RAG pipelines that make every interaction smarter.',
-  },
-]
-
-function FeatureCard({ Icon, title, description }: Feature) {
+function FeatureCard({
+  icon,
+  title,
+  description,
+}: {
+  icon: string
+  title: string
+  description: string
+}) {
+  const Icon = ICON_MAP[icon] ?? Cpu
   return (
     <GlassCard className="h-full">
       <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent rounded-2xl z-0" aria-hidden />
       <div className="p-4 sm:p-6 flex flex-col gap-2 flex-1 relative z-10">
         <div className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white/10 mb-2">
-          <Icon className="w-4 h-4 text-[#78fcd6]" />
+          <Icon className="w-4 h-4 text-accent" />
         </div>
-        <p className="text-[#e7eceb] text-base font-normal leading-7">
+        <p className="text-fg text-base font-normal leading-7">
           {title}
           <br />
-          <span className="text-[#e7eceb]/50 text-sm">{description}</span>
+          <span className="text-fg/50 text-sm">{description}</span>
         </p>
       </div>
 
       <div className="h-32 sm:h-40 flex items-end justify-center overflow-hidden px-4 sm:px-6 pb-4 sm:pb-6">
         <div className="w-full h-16 rounded-xl bg-white/[0.04] border border-white/10 flex items-center px-4 gap-3">
-          <div className="w-2 h-2 rounded-full bg-[#78fcd6] opacity-70" />
+          <div className="w-2 h-2 rounded-full bg-accent opacity-70" />
           <div className="flex-1 h-1.5 rounded-full bg-white/10" />
-          <div className="w-8 h-1.5 rounded-full bg-[#78fcd6]/40" />
+          <div className="w-8 h-1.5 rounded-full bg-accent/40" />
         </div>
       </div>
     </GlassCard>
@@ -78,6 +52,7 @@ function FeatureCard({ Icon, title, description }: Feature) {
 }
 
 export default function Features() {
+  const { features } = siteConfig
   return (
     <SectionWrapper id="features" className="relative overflow-hidden">
       <TealGlow
@@ -90,15 +65,15 @@ export default function Features() {
 
       <div className="py-6 sm:py-8 md:py-16 flex flex-col gap-4 sm:gap-6">
         <SectionHeader
-          title="Empower Your Workflow with AI"
-          description="Ask your AI Agent for real-time collaboration, seamless integrations, and actionable insights to streamline your operations."
+          title={features.sectionTitle}
+          description={features.sectionDescription}
           titleMaxWidth="655px"
           descriptionMaxWidth="600px"
         />
 
         <AnimatedSection animation="fade-up" className="stagger-children grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 max-w-[480px] sm:max-w-none mx-auto">
-          {FEATURES.map((f) => (
-            <FeatureCard key={f.title} {...f} />
+          {features.items.map((f) => (
+            <FeatureCard key={f.title} icon={f.icon} title={f.title} description={f.description} />
           ))}
         </AnimatedSection>
       </div>

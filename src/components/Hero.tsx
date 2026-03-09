@@ -1,10 +1,11 @@
 import React from 'react'
+import { siteConfig } from '@/config/site'
 import { AnimatedSection } from './ui/AnimatedSection'
 import { Button } from './ui/Button'
 
-const BRANDS = ['Vercel', 'Stripe', 'Linear', 'Notion', 'Figma', 'Supabase']
-
 export default function Hero() {
+  const { hero } = siteConfig
+  const brands = hero.trustedByBrands ?? []
   return (
     <>
       {/* Hero container — rounded box with SVG grid background. No padding on outer so inset-0 background fills entire box. */}
@@ -56,7 +57,7 @@ export default function Hero() {
                         y={y + 0.2}
                         width="35.6"
                         height="35.6"
-                        stroke="#e7eceb"
+                        style={{ stroke: 'rgb(var(--color-fg))' }}
                         strokeOpacity="0.08"
                         strokeWidth="0.4"
                         strokeDasharray="2 2"
@@ -65,14 +66,14 @@ export default function Hero() {
                   </React.Fragment>
                 ))}
                 {/* Highlighted cells */}
-                <rect x="699.711" y="81" width="36" height="36" fill="#e7eceb" fillOpacity="0.06" />
-                <rect x="195.711" y="153" width="36" height="36" fill="#e7eceb" fillOpacity="0.07" />
-                <rect x="1023.71" y="153" width="36" height="36" fill="#e7eceb" fillOpacity="0.07" />
-                <rect x="123.711" y="225" width="36" height="36" fill="#e7eceb" fillOpacity="0.07" />
-                <rect x="1095.71" y="225" width="36" height="36" fill="#e7eceb" fillOpacity="0.07" />
-                <rect x="951.711" y="297" width="36" height="36" fill="#e7eceb" fillOpacity="0.07" />
-                <rect x="231.711" y="333" width="36" height="36" fill="#e7eceb" fillOpacity="0.05" />
-                <rect x="303.711" y="405" width="36" height="36" fill="#e7eceb" fillOpacity="0.05" />
+                <rect x="699.711" y="81" width="36" height="36" fill="rgb(var(--color-fg))" fillOpacity="0.06" />
+                <rect x="195.711" y="153" width="36" height="36" fill="rgb(var(--color-fg))" fillOpacity="0.07" />
+                <rect x="1023.71" y="153" width="36" height="36" fill="rgb(var(--color-fg))" fillOpacity="0.07" />
+                <rect x="123.711" y="225" width="36" height="36" fill="rgb(var(--color-fg))" fillOpacity="0.07" />
+                <rect x="1095.71" y="225" width="36" height="36" fill="rgb(var(--color-fg))" fillOpacity="0.07" />
+                <rect x="951.711" y="297" width="36" height="36" fill="rgb(var(--color-fg))" fillOpacity="0.07" />
+                <rect x="231.711" y="333" width="36" height="36" fill="rgb(var(--color-fg))" fillOpacity="0.05" />
+                <rect x="303.711" y="405" width="36" height="36" fill="rgb(var(--color-fg))" fillOpacity="0.05" />
               </g>
 
               {/* Teal glow from top-right */}
@@ -103,7 +104,7 @@ export default function Hero() {
               width="1219"
               height="809"
               rx="15.5"
-              stroke="#e7eceb"
+              stroke="rgb(var(--color-fg))"
               strokeOpacity="0.06"
             />
 
@@ -124,26 +125,26 @@ export default function Hero() {
                 <feGaussianBlur stdDeviation="80" result="effect1_foregroundBlur" />
               </filter>
               <linearGradient id="hero_grad0" x1="35" y1="24" x2="904" y2="632" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#e7eceb" stopOpacity="0" />
-                <stop offset="1" stopColor="#e7eceb" stopOpacity="0.7" />
+                <stop stopColor="rgb(var(--color-fg))" stopOpacity="0" />
+                <stop offset="1" stopColor="rgb(var(--color-fg))" stopOpacity="0.7" />
               </linearGradient>
               <linearGradient id="hero_grad1" x1="1118" y1="-149" x2="1118" y2="1249" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#e7eceb" />
-                <stop offset="0.578" stopColor="#b3fde8" />
-                <stop offset="1" stopColor="#78fcd6" />
+                <stop stopColor="rgb(var(--color-fg))" />
+                <stop offset="0.578" stopColor="rgb(var(--color-accent-light))" />
+                <stop offset="1" stopColor="rgb(var(--color-accent))" />
               </linearGradient>
               <linearGradient id="hero_grad2" x1="1054" y1="-213" x2="1054" y2="1185" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#e7eceb" />
-                <stop offset="0.578" stopColor="#b3fde8" />
-                <stop offset="1" stopColor="#78fcd6" />
+                <stop stopColor="rgb(var(--color-fg))" />
+                <stop offset="0.578" stopColor="rgb(var(--color-accent-light))" />
+                <stop offset="1" stopColor="rgb(var(--color-accent))" />
               </linearGradient>
               <linearGradient id="hero_grad3" x1="1238" y1="-293" x2="1238" y2="1105" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#e7eceb" />
-                <stop offset="0.578" stopColor="#b3fde8" />
-                <stop offset="1" stopColor="#78fcd6" />
+                <stop stopColor="rgb(var(--color-fg))" />
+                <stop offset="0.578" stopColor="rgb(var(--color-accent-light))" />
+                <stop offset="1" stopColor="rgb(var(--color-accent))" />
               </linearGradient>
               <clipPath id="hero_clip">
-                <rect width="1220" height="810" rx="16" fill="#e7eceb" />
+                <rect width="1220" height="810" rx="16" fill="rgb(var(--color-fg))" />
               </clipPath>
             </defs>
           </svg>
@@ -158,18 +159,17 @@ export default function Hero() {
           delay={300}
           className="relative z-10 space-y-3 sm:space-y-4 md:space-y-5 lg:space-y-6 mb-6 max-w-[calc(100%-1rem)] sm:max-w-sm md:max-w-[500px] lg:max-w-[650px] px-2 sm:px-4"
         >
-          <h1 className="text-[#e7eceb] font-semibold leading-tight text-fluid-5xl">
-            Unleash the Power of AI Agents
+          <h1 className="text-fg font-semibold leading-tight text-fluid-5xl">
+            {hero.headline}
           </h1>
-          <p className="text-[#e7eceb]/70 font-medium leading-relaxed max-w-lg mx-auto text-fluid-base">
-            Deploy production-ready AI workflows in minutes. Automate analysis,
-            generate insights, and connect any data source.
+          <p className="text-fg/70 font-medium leading-relaxed max-w-lg mx-auto text-fluid-base">
+            {hero.description}
           </p>
         </AnimatedSection>
 
         <AnimatedSection trigger="load" animation="fade-up" delay={500} className="relative z-10">
-          <Button href="/" variant="primary" size="lg" className="shadow-lg ring-1 ring-white/10">
-            Signup for free
+          <Button href={hero.ctaHref ?? '/'} variant="primary" size="lg" className="shadow-lg ring-1 ring-white/10">
+            {hero.ctaText}
           </Button>
         </AnimatedSection>
         </div>
@@ -177,12 +177,14 @@ export default function Hero() {
 
       {/* Social proof */}
       <AnimatedSection trigger="load" animation="fade-up" delay={700} className="max-w-[1320px] mx-auto px-4 sm:px-6 mt-8 sm:mt-12 md:mt-16">
-        <p className="text-center text-[#e7eceb]/50 text-xs sm:text-sm font-medium mb-4 sm:mb-6">
-          Trusted by fast-growing startups
-        </p>
+        {hero.trustedByLabel && (
+          <p className="text-center text-fg/50 text-xs sm:text-sm font-medium mb-4 sm:mb-6">
+            {hero.trustedByLabel}
+          </p>
+        )}
         <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-8 md:gap-12">
-          {BRANDS.map((name) => (
-            <span key={name} className="text-xs sm:text-sm font-semibold tracking-wide uppercase text-[#e7eceb]/30">
+          {brands.map((name) => (
+            <span key={name} className="text-xs sm:text-sm font-semibold tracking-wide uppercase text-fg/30">
               {name}
             </span>
           ))}

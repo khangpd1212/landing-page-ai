@@ -1,44 +1,14 @@
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
+import type { FAQItem as FAQItemType } from '@/config/site'
+import { siteConfig } from '@/config/site'
 import { AnimatedSection } from './ui/AnimatedSection'
 import { SectionWrapper } from './ui/SectionWrapper'
 import { SectionHeader } from './ui/SectionHeader'
 import { TealGlow } from './ui/TealGlow'
 
-interface FAQEntry {
-  q: string
-  a: string
-}
-
-const FAQS: FAQEntry[] = [
-  {
-    q: 'What is Synapse and who is it for?',
-    a: 'Synapse is an AI-powered automation platform designed for developers, teams, and organizations who want to accelerate their AI workflows. From individual developers to enterprise data teams, Synapse powers the AI layer across every industry.',
-  },
-  {
-    q: 'How does multi-model orchestration work?',
-    a: 'Synapse supports OpenAI (GPT-4o, GPT-4o-mini), Anthropic (Claude 3.5 Sonnet, Haiku), Google (Gemini 1.5 Pro, Flash), Mistral Large, Llama 3.1, and any model via custom REST endpoints. Requests are routed intelligently to optimize for cost, speed, or accuracy.',
-  },
-  {
-    q: 'Can I deploy Synapse on my own infrastructure?',
-    a: 'Yes. Enterprise plans include a fully self-hosted deployment option. Run Synapse entirely within your own VPC on AWS, GCP, or Azure using our Kubernetes manifests and Terraform modules.',
-  },
-  {
-    q: "What's included in the free plan?",
-    a: 'The free plan includes 5,000 API calls/month, 2 AI pipeline workflows, GPT-4o-mini access, 1 GB vector storage, and community support. Perfect for individual developers getting started.',
-  },
-  {
-    q: 'How does the semantic memory and RAG system work?',
-    a: "Connect any data source — PDFs, databases, APIs, websites — and Synapse automatically chunks, embeds, and indexes it into a managed vector store. Your pipelines retrieve semantically relevant context at inference time.",
-  },
-  {
-    q: 'Is my data secure with Synapse?',
-    a: 'Your prompts and data are never used to train external models. All data is encrypted in transit (TLS 1.3) and at rest (AES-256). Enterprise customers receive full VPC isolation. We are SOC 2 Type II certified, GDPR-compliant, and HIPAA-eligible.',
-  },
-]
-
 interface FAQItemProps {
-  faq: FAQEntry
+  faq: FAQItemType
   open: boolean
   onToggle: () => void
 }
@@ -50,7 +20,7 @@ function FAQItem({ faq, open, onToggle }: FAQItemProps) {
       tabIndex={0}
       className="w-full overflow-hidden rounded-[10px] cursor-pointer transition-all duration-300"
       style={{
-        background: 'rgba(231, 236, 235, 0.06)',
+        background: 'rgb(var(--color-fg) / 0.06)',
         boxShadow: '0px 2px 4px rgba(0,0,0,0.16)',
         outline: '1px solid rgba(255,255,255,0.1)',
         outlineOffset: '-1px',
@@ -59,9 +29,9 @@ function FAQItem({ faq, open, onToggle }: FAQItemProps) {
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onToggle()}
     >
       <div className="w-full px-4 sm:px-5 py-4 pr-3 sm:pr-4 flex justify-between items-center gap-3 sm:gap-5 text-left min-h-[52px]">
-        <span className="flex-1 text-[#e7eceb] text-sm sm:text-base font-medium leading-6">{faq.q}</span>
+        <span className="flex-1 text-fg text-sm sm:text-base font-medium leading-6">{faq.q}</span>
         <ChevronDown
-          className={`w-5 h-5 sm:w-6 sm:h-6 text-[#e7eceb]/50 transition-all duration-500 ease-out shrink-0 ${
+          className={`w-5 h-5 sm:w-6 sm:h-6 text-fg/50 transition-all duration-500 ease-out shrink-0 ${
             open ? 'rotate-180 scale-110' : 'rotate-0 scale-100'
           }`}
         />
@@ -72,7 +42,7 @@ function FAQItem({ faq, open, onToggle }: FAQItemProps) {
         }`}
       >
         <div className={`px-4 sm:px-5 transition-all duration-500 ${open ? 'pb-4 pt-1 sm:pb-[18px] sm:pt-2' : 'pb-0 pt-0'}`}>
-          <p className="text-[#e7eceb]/60 text-xs sm:text-sm font-normal leading-relaxed sm:leading-6">{faq.a}</p>
+          <p className="text-fg/60 text-xs sm:text-sm font-normal leading-relaxed sm:leading-6">{faq.a}</p>
         </div>
       </div>
     </div>
@@ -81,6 +51,7 @@ function FAQItem({ faq, open, onToggle }: FAQItemProps) {
 
 export default function FAQ() {
   const [openItems, setOpenItems] = useState<Set<number>>(new Set([0]))
+  const { faq } = siteConfig
 
   const toggle = (i: number) => {
     setOpenItems((prev) => {
@@ -95,16 +66,16 @@ export default function FAQ() {
       <TealGlow top="150px" height="h-[500px]" opacity={0.07} />
 
       <SectionHeader
-        title="Frequently Asked Questions"
-        description="Everything you need to know about Synapse and how it can transform your development workflow"
+        title={faq.sectionTitle}
+        description={faq.sectionDescription}
         titleMaxWidth="435px"
         descriptionMaxWidth="448px"
         size="sm"
       />
 
       <AnimatedSection animation="fade-up" className="stagger-children w-full max-w-[600px] mx-auto flex flex-col gap-3 sm:gap-4 pb-8 sm:pb-10 md:pb-14">
-        {FAQS.map((faq, i) => (
-          <FAQItem key={faq.q} faq={faq} open={openItems.has(i)} onToggle={() => toggle(i)} />
+        {faq.items.map((item, i) => (
+          <FAQItem key={item.q} faq={item} open={openItems.has(i)} onToggle={() => toggle(i)} />
         ))}
       </AnimatedSection>
     </SectionWrapper>

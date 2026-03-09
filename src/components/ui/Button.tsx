@@ -5,9 +5,9 @@ type ButtonSize = 'md' | 'lg'
 
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#e7eceb] text-[#141a18] hover:bg-[#d0d8d5] transition-colors',
-  dark: 'bg-[#0d0f0e] text-[#78fcd6] hover:bg-[#1a2620] transition-colors',
-  ghost: 'bg-[#e7eceb]/20 text-[#e7eceb] hover:bg-[#e7eceb]/30 transition-colors',
+    'bg-fg text-on-fg hover:bg-btn-primary-hover transition-colors',
+  dark: 'bg-bg-invert-alt text-on-dark hover:bg-btn-dark-hover transition-colors',
+  ghost: 'bg-fg/20 text-fg hover:bg-fg/30 transition-colors',
 }
 
 const SIZE_CLASS: Record<ButtonSize, string> = {

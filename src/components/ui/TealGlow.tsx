@@ -25,7 +25,7 @@ export function TealGlow({
       className={`absolute hidden sm:block ${width} ${height} left-1/2 pointer-events-none -z-10 ${className}`.trim()}
       style={{
         top,
-        background: `rgba(120, 252, 214, ${opacity})`,
+        background: `rgb(var(--color-accent) / ${opacity})`,
         filter: `blur(${blur})`,
         transform: 'translateX(-50%) rotate(-33.39deg)',
         transformOrigin: 'top left',

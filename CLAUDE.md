@@ -14,7 +14,7 @@ No linter or test suite is configured.
 
 ## Architecture
 
-Single-page marketing site for **Synapse AI** ("Intelligence That Scales With You"). All sections live in `src/components/`, composed in `src/App.tsx`.
+Single-page marketing site for **Synapse AI** ("Intelligence That Scales With You"). All sections live in `src/components/`, composed in `src/App.tsx`. **Content** is centralized in `src/config/site.ts` — edit that file to rebrand and change copy.
 
 - **Lazy loading:** `Pricing`, `Testimonials`, `FAQ`, and `CTA` are `React.lazy`-loaded with a shared `<Suspense>` fallback. `Navbar`, `Hero`, and `Features` are eagerly imported.
 - **Path alias:** `@` maps to `src/` (configured in `vite.config.ts`).
@@ -28,15 +28,13 @@ Single-page marketing site for **Synapse AI** ("Intelligence That Scales With Yo
 
 ## Design System
 
-- **Theme:** Dark, clean, minimal (Pointer AI–inspired). No gradients; solid colors only.
-- **Background:** `#0f1211` (body), glass cards `rgba(231,236,235,0.05)` + `backdrop-filter: blur(4px)`.
-- **Text:** `#e7eceb` headings/primary, `#e7eceb`/60 or /50 for descriptions/muted.
-- **Accent:** Teal `#78fcd6` (focus ring, icons, highlights).
-- **Cards:** `GlassCard` or `rounded-2xl border border-white/20`; optional outline for non-glass cards.
-- **Primary CTA:** `bg-[#e7eceb] text-[#141a18]` (solid), hover `#d0d8d5`.
-- **Font:** Inter (sans), JetBrains Mono (mono) — in `index.html`. Fluid typography via CSS vars `--text-xs`…`--text-5xl` and Tailwind `text-fluid-*` in `tailwind.config.js`.
+- **Theme:** Dark, clean, minimal (Pointer AI–inspired). No gradients; solid colors only. **Themeable:** colors and fonts are driven by CSS variables — change them in `src/index.css` (`:root`) and `tailwind.config.js` to rebrand (e.g. “Change colors/fonts in `src/index.css` and `tailwind.config.js`”).
+- **Colors:** All semantic colors use CSS vars (`--color-bg`, `--color-fg`, `--color-accent`, etc.) and Tailwind theme tokens (`surface`, `fg`, `accent`, `muted`, `bg-invert`, `bg-invert-alt`, `btn-primary-hover`, `btn-dark-hover`). Defaults: background `#0f1211`, text `#e7eceb`, accent `#78fcd6`.
+- **Cards:** `GlassCard` or `rounded-2xl border border-white/20`; optional outline. Glass uses `rgb(var(--color-fg) / 0.05)`.
+- **Primary CTA:** `bg-fg text-bg-invert` (solid), hover `bg-btn-primary-hover`. **Font:** `--font-sans`, `--font-mono` in `:root` (default Inter, JetBrains Mono); load fonts in `index.html`. Fluid typography: `--text-xs`…`--text-5xl` and Tailwind `text-fluid-*`.
 
 ## Custom CSS (`src/index.css`)
 
-- **Fluid tokens:** `:root` defines `--text-xs`…`--text-5xl` and `--space-*` (clamp-based).
+- **Theme variables:** `:root` defines `--color-*` (space-separated RGB for alpha), `--font-sans`, `--font-mono`. Use these to re-theme without touching components.
+- **Fluid tokens:** `--text-xs`…`--text-5xl` and `--space-*` (clamp-based).
 - **Animations:** `.anim-fade-up`, `.anim-fade-in`, `.anim-fade-left`, `.anim-fade-right`, `.anim-scale-in` + `.anim-visible`; `.stagger-children` for staggered reveal. All respect `prefers-reduced-motion`.

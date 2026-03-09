@@ -18,7 +18,7 @@ No linter or test suite is configured.
 
 ## Architecture
 
-Single-page marketing site for **Synapse AI**. All sections live in `src/components/`, composed in `src/App.tsx`.
+Single-page marketing site for **Synapse AI**. All sections live in `src/components/`, composed in `src/App.tsx`. **Content** is centralized in `src/config/site.ts` — edit that file to rebrand and change copy.
 
 - **Lazy loading:** `Pricing`, `Testimonials`, `FAQ`, and `CTA` are `React.lazy`-loaded with a shared `<Suspense>` fallback. `Navbar`, `Hero`, and `Features` are eagerly imported.
 - **Path alias:** `@` maps to `src/` (configured in `vite.config.ts`).
@@ -26,11 +26,9 @@ Single-page marketing site for **Synapse AI**. All sections live in `src/compone
 
 ## Design System
 
-- **Theme:** Dark, clean, minimal (Pointer AI–inspired). No gradients.
-- **Background:** `#0f1211` (body), glass `rgba(231,236,235,0.05)` + blur for cards.
-- **Text:** `#e7eceb` primary, `#e7eceb`/60 or /50 muted.
-- **Accent:** Teal `#78fcd6`. **Cards:** `GlassCard` or `rounded-2xl border border-white/20`.
-- **Primary CTA:** `bg-[#e7eceb] text-[#141a18]`. **Font:** Inter, JetBrains Mono. Fluid typography: `text-fluid-*` (Tailwind) from `--text-*` (index.css).
+- **Theme:** Dark, clean, minimal (Pointer AI–inspired). No gradients. **Themeable:** edit `src/index.css` (`:root` color/font variables) and `tailwind.config.js` to change colors and fonts (e.g. document in README: “Change colors/fonts in `src/index.css` and `tailwind.config.js`”).
+- **Colors:** CSS variables (`--color-bg`, `--color-fg`, `--color-accent`, etc.) and Tailwind tokens (`surface`, `fg`, `accent`, `muted`, `bg-invert`, `bg-invert-alt`). Defaults: bg `#0f1211`, text `#e7eceb`, accent `#78fcd6`.
+- **Cards:** `GlassCard` or `rounded-2xl border border-white/20`. **Primary CTA:** `bg-fg text-bg-invert`, hover `bg-btn-primary-hover`. **Font:** `--font-sans`, `--font-mono` in `index.css`; load in `index.html`. Fluid typography: `text-fluid-*` from `--text-*`.
 
 ## Sections
 

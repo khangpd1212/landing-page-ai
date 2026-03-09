@@ -1,7 +1,9 @@
+import { siteConfig } from '@/config/site'
 import { AnimatedSection } from './ui/AnimatedSection'
 import { Button } from './ui/Button'
 
 export default function CTA() {
+  const { cta } = siteConfig
   return (
     <section className="w-full pt-12 sm:pt-20 md:pt-40 pb-8 sm:pb-10 md:pb-20 px-4 sm:px-5 max-w-[1320px] mx-auto relative flex flex-col items-center overflow-visible">
       {/* SVG teal glow from top-center */}
@@ -45,23 +47,23 @@ export default function CTA() {
               <feGaussianBlur stdDeviation="129" result="effect1_foregroundBlur" />
             </filter>
             <linearGradient id="cta_grad0" x1="1119" y1="273" x2="269" y2="273" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#0f1211" stopOpacity="0" />
-              <stop offset="0.2" stopColor="#0f1211" stopOpacity="0.8" />
-              <stop offset="0.8" stopColor="#0f1211" stopOpacity="0.8" />
-              <stop offset="1" stopColor="#0f1211" stopOpacity="0" />
+              <stop stopColor="rgb(var(--color-bg))" stopOpacity="0" />
+              <stop offset="0.2" stopColor="rgb(var(--color-bg))" stopOpacity="0.8" />
+              <stop offset="0.8" stopColor="rgb(var(--color-bg))" stopOpacity="0.8" />
+              <stop offset="1" stopColor="rgb(var(--color-bg))" stopOpacity="0" />
             </linearGradient>
             <radialGradient id="cta_radial" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(683 246) rotate(-3.79) scale(469 248)">
-              <stop offset="0.13" stopColor="#00ffb6" />
-              <stop offset="0.23" stopColor="#78fcd6" />
-              <stop offset="0.3" stopColor="#78fcd6" stopOpacity="0" />
+              <stop offset="0.13" stopColor="rgb(var(--color-accent-strong))" />
+              <stop offset="0.23" stopColor="rgb(var(--color-accent))" />
+              <stop offset="0.3" stopColor="rgb(var(--color-accent))" stopOpacity="0" />
             </radialGradient>
             <linearGradient id="cta_linear1" x1="694" y1="-446" x2="694" y2="263" gradientUnits="userSpaceOnUse">
               <stop stopColor="white" stopOpacity="0" />
               <stop offset="1" stopColor="white" stopOpacity="0.06" />
             </linearGradient>
             <linearGradient id="cta_linear2" x1="694" y1="-448" x2="694" y2="262" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#0f1211" />
-              <stop offset="1" stopColor="#0f1211" />
+              <stop stopColor="rgb(var(--color-bg))" />
+              <stop offset="1" stopColor="rgb(var(--color-bg))" />
             </linearGradient>
           </defs>
         </svg>
@@ -69,16 +71,15 @@ export default function CTA() {
 
       <AnimatedSection animation="scale-in" className="relative z-10 flex flex-col items-center gap-6 sm:gap-9 max-w-4xl w-full mx-auto text-center">
         <div className="flex flex-col items-center gap-3 sm:gap-4">
-          <h2 className="text-[#e7eceb] font-semibold leading-tight max-w-[700px] text-center text-fluid-5xl">
-            Coding made effortless
+          <h2 className="text-fg font-semibold leading-tight max-w-[700px] text-center text-fluid-5xl">
+            {cta.heading}
           </h2>
-          <p className="text-[#e7eceb]/60 font-medium max-w-xl leading-relaxed px-2 text-fluid-base">
-            Hear how developers ship products faster, collaborate seamlessly, and build
-            with confidence using Synapse&apos;s powerful AI tools.
+          <p className="text-fg/60 font-medium max-w-xl leading-relaxed px-2 text-fluid-base">
+            {cta.description}
           </p>
         </div>
-        <Button href="/" variant="primary" size="lg" className="shadow-[0_0_0_4px_rgba(255,255,255,0.10)]">
-          Signup for free
+        <Button href={cta.ctaHref ?? '/'} variant="primary" size="lg" className="shadow-[0_0_0_4px_rgb(var(--color-fg)/0.1)]">
+          {cta.ctaText}
         </Button>
       </AnimatedSection>
     </section>

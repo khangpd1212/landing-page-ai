@@ -21,7 +21,7 @@ function SectionFallback() {
 export default function App() {
   return (
     <>
-      <div className="bg-[#0f1211] min-h-screen text-[#e7eceb]">
+      <div className="bg-surface min-h-screen text-fg">
         <Navbar />
         <Hero />
         <Features />

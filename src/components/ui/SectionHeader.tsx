@@ -32,13 +32,13 @@ export function SectionHeader({
       className={`py-6 sm:py-8 md:py-14 flex flex-col items-center gap-3 sm:gap-4 text-center ${className}`.trim()}
     >
       <h2
-        className={`w-full text-[#e7eceb] font-semibold leading-tight ${titleClass}`}
+        className={`w-full text-fg font-semibold leading-tight ${titleClass}`}
         style={titleMaxWidth ? { maxWidth: titleMaxWidth } : undefined}
       >
         {title}
       </h2>
       <p
-        className="w-full text-[#e7eceb]/60 font-medium leading-relaxed text-fluid-sm"
+        className="w-full text-fg/60 font-medium leading-relaxed text-fluid-sm"
         style={{ maxWidth: descriptionMaxWidth }}
       >
         {description}

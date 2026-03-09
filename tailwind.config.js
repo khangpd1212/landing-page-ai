@@ -15,17 +15,30 @@ export default {
         'fluid-5xl': 'var(--text-5xl)',
       },
       colors: {
-        surface: '#0f1211',
-        teal: {
-          primary: '#78fcd6',
-          dark: '#00ffb6',
-          light: '#b3fde8',
+        surface: 'rgb(var(--color-bg) / <alpha-value>)',
+        fg: 'rgb(var(--color-fg) / <alpha-value>)',
+        accent: {
+          DEFAULT: 'rgb(var(--color-accent) / <alpha-value>)',
+          strong: 'rgb(var(--color-accent-strong) / <alpha-value>)',
+          light: 'rgb(var(--color-accent-light) / <alpha-value>)',
         },
-        fg: '#e7eceb',
+        'bg-invert': 'rgb(var(--color-bg-invert) / <alpha-value>)',
+        'bg-invert-alt': 'rgb(var(--color-bg-invert-alt) / <alpha-value>)',
+        muted: 'rgb(var(--color-muted) / <alpha-value>)',
+        'btn-primary-hover': 'rgb(var(--color-btn-primary-hover) / <alpha-value>)',
+        'btn-dark-hover': 'rgb(var(--color-btn-dark-hover) / <alpha-value>)',
+        /* Pricing highlighted card */
+        'pricing-card-bg': 'rgb(var(--color-pricing-card-highlight-bg) / <alpha-value>)',
+        'pricing-card-fg': 'rgb(var(--color-pricing-card-highlight-fg) / <alpha-value>)',
+        'pricing-badge-bg': 'rgb(var(--color-pricing-badge-bg) / <alpha-value>)',
+        'pricing-badge-fg': 'rgb(var(--color-pricing-badge-fg) / <alpha-value>)',
+        'pricing-cta-bg': 'rgb(var(--color-pricing-cta-bg) / <alpha-value>)',
+        'pricing-cta-fg': 'rgb(var(--color-pricing-cta-fg) / <alpha-value>)',
+        'pricing-cta-hover': 'rgb(var(--color-pricing-cta-hover) / <alpha-value>)',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        sans: 'var(--font-sans)',
+        mono: 'var(--font-mono)',
       },
       keyframes: {
         fadeIn: {
