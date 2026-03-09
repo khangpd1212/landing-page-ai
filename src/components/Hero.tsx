@@ -1,4 +1,5 @@
 import React from 'react'
+import { AnimatedSection } from './ui/AnimatedSection'
 
 const BRANDS = ['Vercel', 'Stripe', 'Linear', 'Notion', 'Figma', 'Supabase']
 
@@ -6,9 +7,13 @@ export default function Hero() {
   return (
     <>
       {/* Hero container — rounded box with SVG grid background */}
-      <section
+      <AnimatedSection
+        trigger="load"
+        animation="scale-in"
+        delay={100}
         className="flex flex-col items-center text-center relative mx-auto rounded-2xl overflow-hidden isolate my-4 sm:my-6 px-4
           w-[calc(100%-2rem)] sm:w-[calc(100%-3rem)] min-h-[360px] sm:min-h-[450px] md:min-h-[600px] lg:min-h-[810px] md:px-0 max-w-[1220px]"
+        style={{ transitionDuration: '1s' }}
       >
         {/* SVG Background — clip to prevent glow paths from overflowing */}
         <div className="absolute inset-0 z-0 overflow-hidden rounded-2xl">
@@ -145,7 +150,12 @@ export default function Hero() {
         </div>
 
         {/* Hero content */}
-        <div className="relative z-10 space-y-3 sm:space-y-4 md:space-y-5 lg:space-y-6 mb-6 max-w-[calc(100%-1rem)] sm:max-w-sm md:max-w-[500px] lg:max-w-[588px] mt-12 sm:mt-16 md:mt-[120px] lg:mt-[160px] px-2 sm:px-4">
+        <AnimatedSection
+          trigger="load"
+          animation="fade-up"
+          delay={300}
+          className="relative z-10 space-y-3 sm:space-y-4 md:space-y-5 lg:space-y-6 mb-6 max-w-[calc(100%-1rem)] sm:max-w-sm md:max-w-[500px] lg:max-w-[588px] mt-12 sm:mt-16 md:mt-[120px] lg:mt-[160px] px-2 sm:px-4"
+        >
           <h1 className="text-[#e7eceb] font-semibold leading-tight" style={{ fontSize: 'clamp(1.75rem, 1.25rem + 2.5vw, 3.75rem)' }}>
             Unleash the Power of AI Agents
           </h1>
@@ -153,18 +163,20 @@ export default function Hero() {
             Deploy production-ready AI workflows in minutes. Automate analysis,
             generate insights, and connect any data source.
           </p>
-        </div>
+        </AnimatedSection>
 
-        <a
-          href="#"
-          className="relative z-10 bg-[#e7eceb] text-[#141a18] px-6 sm:px-8 py-3 rounded-full font-medium text-sm sm:text-base shadow-lg ring-1 ring-white/10 hover:bg-[#d0d8d5] transition-colors min-h-[48px] inline-flex items-center"
-        >
-          Signup for free
-        </a>
-      </section>
+        <AnimatedSection trigger="load" animation="fade-up" delay={500} className="relative z-10">
+          <a
+            href="#"
+            className="bg-[#e7eceb] text-[#141a18] px-6 sm:px-8 py-3 rounded-full font-medium text-sm sm:text-base shadow-lg ring-1 ring-white/10 hover:bg-[#d0d8d5] transition-colors min-h-[48px] inline-flex items-center"
+          >
+            Signup for free
+          </a>
+        </AnimatedSection>
+      </AnimatedSection>
 
       {/* Social proof */}
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 mt-8 sm:mt-12 md:mt-16">
+      <AnimatedSection trigger="load" animation="fade-up" delay={700} className="max-w-[1320px] mx-auto px-4 sm:px-6 mt-8 sm:mt-12 md:mt-16">
         <p className="text-center text-[#e7eceb]/50 text-xs sm:text-sm font-medium mb-4 sm:mb-6">
           Trusted by fast-growing startups
         </p>
@@ -175,7 +187,7 @@ export default function Hero() {
             </span>
           ))}
         </div>
-      </div>
+      </AnimatedSection>
     </>
   )
 }

@@ -1,4 +1,5 @@
 import { Twitter, Github, Linkedin } from 'lucide-react'
+import { AnimatedSection } from './ui/AnimatedSection'
 
 const LINKS: Record<string, string[]> = {
   Product: ['Features', 'Pricing', 'Integrations', 'Real-time Inference', 'Multi-Agent'],
@@ -8,7 +9,7 @@ const LINKS: Record<string, string[]> = {
 
 export default function Footer() {
   return (
-    <footer className="w-full max-w-[1320px] mx-auto px-4 sm:px-5 flex flex-col items-center sm:items-center md:flex-row md:items-start md:justify-between gap-8 md:gap-0 py-8 sm:py-10 md:py-[70px]">
+    <AnimatedSection animation="fade-up" className="w-full max-w-[1320px] mx-auto px-4 sm:px-5 flex flex-col items-center sm:items-center md:flex-row md:items-start md:justify-between gap-8 md:gap-0 py-8 sm:py-10 md:py-[70px]">
       {/* Left: logo, tagline, socials */}
       <div className="flex flex-col items-center sm:items-center md:items-start gap-6 sm:gap-8 p-2 sm:p-4 md:p-8 text-center md:text-left">
         <span className="text-[#e7eceb] text-lg sm:text-xl font-semibold">Synapse</span>
@@ -48,6 +49,6 @@ export default function Footer() {
           </div>
         ))}
       </div>
-    </footer>
+    </AnimatedSection>
   )
 }

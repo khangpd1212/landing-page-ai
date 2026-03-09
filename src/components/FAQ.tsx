@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
+import { AnimatedSection } from './ui/AnimatedSection'
 
 interface FAQEntry {
   q: string
@@ -95,20 +96,20 @@ export default function FAQ() {
         }}
       />
 
-      <div className="py-6 sm:py-8 md:py-14 flex flex-col items-center gap-3 sm:gap-4 text-center">
+      <AnimatedSection className="py-6 sm:py-8 md:py-14 flex flex-col items-center gap-3 sm:gap-4 text-center">
         <h2 className="w-full max-w-[435px] text-[#e7eceb] font-semibold leading-tight" style={{ fontSize: 'clamp(1.75rem, 1.25rem + 2.5vw, 2.5rem)' }}>
           Frequently Asked Questions
         </h2>
         <p className="text-[#e7eceb]/60 text-sm font-medium max-w-md px-2">
           Everything you need to know about Synapse and how it can transform your development workflow
         </p>
-      </div>
+      </AnimatedSection>
 
-      <div className="w-full max-w-[600px] mx-auto flex flex-col gap-3 sm:gap-4 pb-8 sm:pb-10 md:pb-14">
+      <AnimatedSection animation="fade-up" className="stagger-children w-full max-w-[600px] mx-auto flex flex-col gap-3 sm:gap-4 pb-8 sm:pb-10 md:pb-14">
         {FAQS.map((faq, i) => (
           <FAQItem key={faq.q} faq={faq} open={openItems.has(i)} onToggle={() => toggle(i)} />
         ))}
-      </div>
+      </AnimatedSection>
     </section>
   )
 }

@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react'
 import { Cpu, Zap, Shield, BarChart3, Network, Waves } from 'lucide-react'
+import { AnimatedSection } from './ui/AnimatedSection'
 
 interface Feature {
   Icon: LucideIcon
@@ -96,7 +97,7 @@ export default function Features() {
       />
 
       <div className="py-6 sm:py-8 md:py-16 flex flex-col gap-4 sm:gap-6">
-        <div className="py-6 sm:py-8 md:py-14 flex flex-col items-center gap-3 sm:gap-4 text-center">
+        <AnimatedSection className="py-6 sm:py-8 md:py-14 flex flex-col items-center gap-3 sm:gap-4 text-center">
           <h2 className="w-full max-w-[655px] text-[#e7eceb] font-semibold leading-tight" style={{ fontSize: 'clamp(1.75rem, 1.25rem + 2.5vw, 3rem)' }}>
             Empower Your Workflow with AI
           </h2>
@@ -104,13 +105,13 @@ export default function Features() {
             Ask your AI Agent for real-time collaboration, seamless integrations,
             and actionable insights to streamline your operations.
           </p>
-        </div>
+        </AnimatedSection>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 max-w-[480px] sm:max-w-none mx-auto">
+        <AnimatedSection animation="fade-up" className="stagger-children grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 max-w-[480px] sm:max-w-none mx-auto">
           {FEATURES.map((f) => (
             <FeatureCard key={f.title} {...f} />
           ))}
-        </div>
+        </AnimatedSection>
       </div>
     </section>
   )

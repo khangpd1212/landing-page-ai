@@ -1,3 +1,5 @@
+import { AnimatedSection } from './ui/AnimatedSection'
+
 export default function CTA() {
   return (
     <section className="w-full pt-12 sm:pt-20 md:pt-40 pb-8 sm:pb-10 md:pb-20 px-4 sm:px-5 max-w-[1320px] mx-auto relative flex flex-col items-center overflow-visible">
@@ -64,7 +66,7 @@ export default function CTA() {
         </svg>
       </div>
 
-      <div className="relative z-10 flex flex-col items-center gap-6 sm:gap-9 max-w-4xl w-full mx-auto text-center">
+      <AnimatedSection animation="scale-in" className="relative z-10 flex flex-col items-center gap-6 sm:gap-9 max-w-4xl w-full mx-auto text-center">
         <div className="flex flex-col items-center gap-3 sm:gap-4">
           <h2 className="text-[#e7eceb] font-semibold leading-tight max-w-[700px] text-center" style={{ fontSize: 'clamp(2rem, 1.25rem + 3.75vw, 4.25rem)' }}>
             Coding made effortless
@@ -80,7 +82,7 @@ export default function CTA() {
         >
           Signup for free
         </a>
-      </div>
+      </AnimatedSection>
     </section>
   )
 }

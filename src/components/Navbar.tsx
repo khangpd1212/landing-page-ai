@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
+import { AnimatedSection } from './ui/AnimatedSection'
 
 const NAV_LINKS = [
   { label: 'Features', href: '#features' },
@@ -11,7 +12,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
 
   return (
-    <header className="w-full py-3 sm:py-4 px-4 sm:px-6">
+    <AnimatedSection trigger="load" animation="fade-in" delay={0} className="w-full py-3 sm:py-4 px-4 sm:px-6" style={{ transitionDuration: '0.9s' }}>
       <div className="max-w-[1320px] mx-auto flex items-center justify-between">
         <div className="flex items-center gap-4 sm:gap-6">
           <span className="text-[#e7eceb] text-lg sm:text-xl font-semibold">Synapse</span>
@@ -71,6 +72,6 @@ export default function Navbar() {
           </a>
         </div>
       </div>
-    </header>
+    </AnimatedSection>
   )
 }

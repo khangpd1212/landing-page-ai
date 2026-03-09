@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Check } from 'lucide-react'
+import { AnimatedSection } from './ui/AnimatedSection'
 
 interface Plan {
   name: string
@@ -68,7 +69,7 @@ export default function Pricing() {
 
   return (
     <section id="pricing" className="w-full px-4 sm:px-5 max-w-[1320px] mx-auto mt-6 sm:mt-8 md:mt-16">
-      <div className="flex flex-col items-center gap-2 py-6 sm:py-8 md:py-14">
+      <AnimatedSection className="flex flex-col items-center gap-2 py-6 sm:py-8 md:py-14">
         <h2 className="text-center text-[#e7eceb] font-semibold leading-tight" style={{ fontSize: 'clamp(1.75rem, 1.25rem + 2.5vw, 3rem)' }}>
           Pricing built for every developer
         </h2>
@@ -95,9 +96,9 @@ export default function Pricing() {
             Monthly
           </button>
         </div>
-      </div>
+      </AnimatedSection>
 
-      <div className="flex flex-col md:flex-row gap-4 sm:gap-5 md:gap-6 max-w-[420px] sm:max-w-[480px] md:max-w-[1100px] mx-auto pb-6 sm:pb-8 md:pb-14">
+      <AnimatedSection animation="fade-up" className="stagger-children flex flex-col md:flex-row gap-4 sm:gap-5 md:gap-6 max-w-[420px] sm:max-w-[480px] md:max-w-[1100px] mx-auto pb-6 sm:pb-8 md:pb-14">
         {PLANS.map((plan) => (
           <div
             key={plan.name}
@@ -191,7 +192,7 @@ export default function Pricing() {
             </div>
           </div>
         ))}
-      </div>
+      </AnimatedSection>
     </section>
   )
 }

@@ -1,3 +1,5 @@
+import { AnimatedSection } from './ui/AnimatedSection'
+
 interface Testimonial {
   name: string
   role: string
@@ -85,7 +87,7 @@ function TestimonialCard({ t }: { t: Testimonial }) {
 export default function Testimonials() {
   return (
     <section id="testimonials" className="px-4 sm:px-5 max-w-[1320px] mx-auto mt-6 sm:mt-8 md:mt-16">
-      <div className="py-6 sm:py-8 md:py-14 flex flex-col items-center gap-3 sm:gap-4 text-center">
+      <AnimatedSection className="py-6 sm:py-8 md:py-14 flex flex-col items-center gap-3 sm:gap-4 text-center">
         <h2 className="text-[#e7eceb] font-semibold leading-tight" style={{ fontSize: 'clamp(1.75rem, 1.25rem + 2.5vw, 3rem)' }}>
           Loved by developers
         </h2>
@@ -93,13 +95,13 @@ export default function Testimonials() {
           Hear how developers ship products faster, collaborate seamlessly,
           and build with confidence using Synapse&apos;s powerful AI tools.
         </p>
-      </div>
+      </AnimatedSection>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pb-6 sm:pb-8 md:pb-14 max-w-[480px] sm:max-w-none mx-auto">
+      <AnimatedSection animation="fade-up" className="stagger-children grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pb-6 sm:pb-8 md:pb-14 max-w-[480px] sm:max-w-none mx-auto">
         {TESTIMONIALS.map((t) => (
           <TestimonialCard key={t.name} t={t} />
         ))}
-      </div>
+      </AnimatedSection>
     </section>
   )
 }
