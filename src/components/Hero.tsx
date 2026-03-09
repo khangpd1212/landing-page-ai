@@ -12,8 +12,8 @@ export default function Hero() {
         trigger="load"
         animation="scale-in"
         delay={100}
-        className="flex flex-col items-center text-center relative mx-auto rounded-2xl overflow-hidden isolate my-4 sm:my-6 px-4
-          w-[calc(100%-2rem)] sm:w-[calc(100%-3rem)] min-h-[360px] sm:min-h-[450px] md:min-h-[600px] lg:min-h-[810px] md:px-0 max-w-[1220px]"
+        className="flex flex-col items-center text-center relative mx-auto rounded-2xl overflow-hidden isolate my-4 sm:my-6 px-4 pt-12 sm:pt-16 md:pt-[120px] lg:pt-[160px] pb-12 sm:pb-16 md:pb-[120px] lg:pb-[160px]
+          w-[calc(100%-2rem)] sm:w-[calc(100%-3rem)] md:px-0 max-w-[1220px]"
         style={{ transitionDuration: '1s' }}
       >
         {/* SVG Background — clip to prevent glow paths from overflowing */}
@@ -155,7 +155,7 @@ export default function Hero() {
           trigger="load"
           animation="fade-up"
           delay={300}
-          className="relative z-10 space-y-3 sm:space-y-4 md:space-y-5 lg:space-y-6 mb-6 max-w-[calc(100%-1rem)] sm:max-w-sm md:max-w-[500px] lg:max-w-[650px] mt-12 sm:mt-16 md:mt-[120px] lg:mt-[160px] px-2 sm:px-4"
+          className="relative z-10 space-y-3 sm:space-y-4 md:space-y-5 lg:space-y-6 mb-6 max-w-[calc(100%-1rem)] sm:max-w-sm md:max-w-[500px] lg:max-w-[650px] px-2 sm:px-4"
         >
           <h1 className="text-[#e7eceb] font-semibold leading-tight text-fluid-5xl">
             Unleash the Power of AI Agents
